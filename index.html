@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Project Uplift — Donate & Reuse</title>
+<link rel="icon" href="https://i.postimg.cc/2S9PSxm3/project-uplift.png">
+<style>
+  :root{
+    --bg1: #FFF9F6;
+    --bg2: #F7FBFF;
+    --accent: #FFA07A;
+    --muted: #6b7280;
+    --card: #ffffffcc;
+    --glass: rgba(255,255,255,0.65);
+    --pastel1: #fbe9f6;
+    --pastel2: #e8f6ff;
+    --pastel3: #fff5e6;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1000px 400px at 10% 10%, rgba(255,240,240,0.5), transparent 12%),
+      radial-gradient(800px 350px at 90% 85%, rgba(230,245,255,0.5), transparent 12%),
+      linear-gradient(180deg,#fdfbff 0%, #f7fbff 100%);
+    color:#1f2937;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding-bottom:60px;
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:18px 28px;
+    position:sticky;
+    top:0;
+    backdrop-filter: blur(6px);
+    background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.3));
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    z-index:20;
+  }
+  .brand{
+    display:flex;align-items:center;gap:12px;
+  }
+  .brand img{height:54px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.08)}
+  .brand h1{font-size:18px;margin:0}
+  nav{display:flex;gap:10px;align-items:center}
+  .btn{
+    border:0;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600;
+  }
+  .btn-ghost{background:transparent}
+  .btn-primary{background:linear-gradient(90deg,var(--accent),#ffb9a6);color:white;box-shadow:0 6px 18px rgba(255,160,122,0.18);}
+
+  main{max-width:1200px;margin:28px auto;padding:0 20px;display:grid;grid-template-columns: 1fr 360px;gap:22px;}
+  /* hero */
+  .hero{
+    display:grid;grid-template-columns: 1fr;gap:18px;padding:22px;border-radius:18px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+    box-shadow: 0 10px 30px rgba(16,24,40,0.06);
+    align-items:center;
+    overflow:hidden;
+  }
+  .hero-inner{display:flex;gap:18px;align-items:center;}
+  .hero-left{flex:1}
+  .hero-left h2{margin:0;font-size:28px}
+  .hero-left p{color:var(--muted);margin-top:6px}
+  .hero-actions{margin-top:12px;display:flex;gap:10px}
+  .hero-visual{
+    width:360px;height:220px;border-radius:12px;overflow:hidden;flex-shrink:0;box-shadow:0 10px 30px rgba(2,6,23,0.06);
+    background-size:cover;background-position:center;
+  }
+
+  /* categories */
+  .categories{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .cat{
+    background:var(--card);padding:12px;border-radius:12px;display:flex;gap:10px;align-items:center;cursor:pointer;width:calc(50% - 5px);
+    box-shadow:0 6px 18px rgba(12,18,25,0.03);
+    transition:transform .18s, box-shadow .18s;
+  }
+  .cat:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(12,18,25,0.06)}
+  .cat img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+  .cat .label{font-weight:700}
+  .cat small{display:block;color:var(--muted)}
+
+  /* items grid */
+  .items{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+  .item{
+    background:var(--card);padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:8px;
+    box-shadow:0 8px 20px rgba(16,24,40,0.04);
+  }
+  .item img{height:120px;width:100%;object-fit:cover;border-radius:8px}
+  .item h4{margin:0;font-size:15px}
+  .item p{margin:0;color:var(--muted);font-size:13px}
+  .item .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+  .pill{font-size:13px;padding:6px 8px;border-radius:999px;background:rgba(0,0,0,0.05)}
+  .donate-btn{background:linear-gradient(90deg,#60a5fa,#7dd3fc);color:white;padding:8px 10px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+
+  /* sidebar donation box */
+  aside{position:relative}
+  .box{
+    position:sticky;top:90px;padding:16px;border-radius:14px;background:linear-gradient(180deg,#ffffffcc,#ffffffcc);
+    box-shadow:0 14px 36px rgba(15,23,42,0.06);
+  }
+  .box h3{margin:0 0 8px 0}
+  .donation-list{max-height:320px;overflow:auto;margin-top:8px;display:flex;flex-direction:column;gap:8px}
+  .donation-item{display:flex;gap:10px;align-items:center;padding:8px;border-radius:10px;background:rgba(0,0,0,0.03)}
+  .donation-item img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+  .donation-item .meta{flex:1}
+  .small{font-size:13px;color:var(--muted)}
+  .donation-actions{display:flex;gap:8px;margin-top:12px}
+  .secondary{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px 10px;border-radius:10px;cursor:pointer}
+
+  /* pickup form */
+  .pickup-form{margin-top:16px;background:linear-gradient(180deg,var(--glass), rgba(255,255,255,0.45));padding:12px;border-radius:12px}
+  label{font-size:13px;color:var(--muted);display:block;margin:6px 0 4px}
+  input[type="text"], input[type="date"], textarea, select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:transparent}
+  .success{background:#dcfce7;color:#065f46;padding:10px;border-radius:8px;font-weight:700;margin-top:10px}
+
+  /* donation points */
+  .donation-points{margin-top:18px;background:var(--card);padding:12px;border-radius:12px}
+  .point{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px}
+  .point img{width:64px;height:48px;object-fit:cover;border-radius:8px}
+  .point a{color:#2563eb;font-weight:700;text-decoration:none}
+
+  footer{max-width:1200px;margin:28px auto;padding:18px 20px;border-radius:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:10px}
+  @media (max-width:980px){
+    main{grid-template-columns:1fr}
+    .hero-visual{display:none}
+    header{padding:12px}
+    .brand img{height:46px}
+    .box{position:static}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="https://i.postimg.cc/2S9PSxm3/project-uplift.png" alt="Project Uplift logo" />
+    <div>
+      <h1>Project Uplift</h1>
+      <div style="font-size:13px;color:var(--muted)">Social help NGO — connecting donors with people in need</div>
+    </div>
+  </div>
+
+  <nav>
+    <button class="btn btn-ghost" data-scroll="home">Home</button>
+    <button class="btn btn-ghost" data-scroll="donate">Donate</button>
+    <button class="btn btn-ghost" data-scroll="pickup">Pickup</button>
+    <button class="btn btn-ghost" data-scroll="points">Donation Points</button>
+    <button class="btn btn-primary" id="contactBtn">Request Pickup</button>
+  </nav>
+</header>
+
+<main>
+  <!-- main column -->
+  <section>
+
+    <!-- Hero -->
+    <div class="hero" id="home" role="region" aria-label="Hero">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <h2>Project Uplift — Give items a second life</h2>
+          <p>Donate unused clothes, toys, furniture, electronics and kitchenware. We connect donors, volunteers and charities — pick up or drop off at donation points.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="document.querySelector('[data-scroll=donate]').click()">Start a Donation</button>
+            <button class="btn btn-ghost" onclick="document.querySelector('[data-scroll=points]').click()">Find Donation Points</button>
+          </div>
+
+          <div class="categories" style="margin-top:18px">
+            <!-- category cards -->
+            <div class="cat" data-category="Clothes" title="Clothes — click to view">
+              <img src="https://i.postimg.cc/BXztn1Zw/clothes-background.png" alt="clothes icon">
+              <div>
+                <div class="label">Clothes</div>
+                <small>Wearables & shoes</small>
+              </div>
+            </div>
+
+            <div class="cat" data-category="Furniture" title="Furniture — click to view">
+              <img src="https://i.postimg.cc/N5nLjrGV/bedroom-linings.jpg" alt="furniture icon">
+              <div>
+                <div class="label">Furniture</div>
+                <small>Home & furnishings</small>
+              </div>
+            </div>
+
+            <div class="cat" data-category="Toys" title="Toys — click to view">
+              <img src="https://i.postimg.cc/8jYszrkZ/toys.jpg" alt="toys icon">
+              <div>
+                <div class="label">Toys</div>
+                <small>Children's play items</small>
+              </div>
+            </div>
+
+            <div class="cat" data-category="Electronics" title="Electronics — click to view">
+              <img src="https://i.postimg.cc/Whyt1JpM/charity-bg.jpg" alt="electronics icon">
+              <div>
+                <div class="label">Electronics</div>
+                <small>Gadgets & small appliances</small>
+              </div>
+            </div>
+
+            <div class="cat" data-category="Kitchen" title="Kitchen — click to view" style="width:100%">
+              <img src="https://i.postimg.cc/2S9PSxm3/project-uplift.png" alt="kitchen icon" style="background:#fff;padding:6px">
+              <div>
+                <div class="label">Kitchen & Household</div>
+                <small>Utensils, cookware, small items</small>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="hero-visual" style="background-image:url('https://i.postimg.cc/Whyt1JpM/charity-bg.jpg')">
+          <!-- visual -->
+        </div>
+      </div>
+
+      <!-- items section -->
+      <div id="donate" style="padding-top:6px">
+        <h3 style="margin:8px 0 6px 0">Items you can donate</h3>
+        <p class="small">Choose a category above or browse all items below. Click any item to add it to your Donation Box for pickup or drop-off.</p>
+
+        <div class="items" id="itemsGrid" aria-live="polite">
+          <!-- items injected by JS -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- donation points -->
+    <div id="points" class="donation-points" aria-label="Donation points">
+      <h3>Donation & Drop-off Points</h3>
+      <p class="small">Visit any of these friendly drop-off locations or click to open directions in Google Maps.</p>
+
+      <div class="point">
+        <img src="https://i.postimg.cc/Whyt1JpM/charity-bg.jpg" alt="Point 1" />
+        <div>
+          <div style="font-weight:700">Project Uplift Hub — Dublin West</div>
+          <div class="small">123 Community Lane, Dublin</div>
+          <a href="https://www.google.com/maps/search/?api=1&query=53.3498,-6.2603" target="_blank" rel="noopener">Open in Google Maps →</a>
+        </div>
+      </div>
+
+      <div class="point" style="margin-top:8px">
+        <img src="https://i.postimg.cc/N5nLjrGV/bedroom-linings.jpg" alt="Point 2" />
+        <div>
+          <div style="font-weight:700">Eastside Donation Centre</div>
+          <div class="small">45 Kindness Road, Dublin</div>
+          <a href="https://www.google.com/maps/search/?api=1&query=53.3478,-6.2597" target="_blank" rel="noopener">Open in Google Maps →</a>
+        </div>
+      </div>
+
+      <!-- embedded map (centered on Dublin) -->
+      <div style="margin-top:12px;border-radius:12px;overflow:hidden">
+        <iframe
+          title="Map: Donation points"
+          width="100%" height="260" frameborder="0"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2381.941436657884!2d-6.265213384175535!3d53.349805679979734!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48670e9f3f7aebc1%3A0x8f6b7d9c9d9e1b5d!2sDublin%20City%20Centre!5e0!3m2!1sen!2sie!4v1625820000000"
+          style="border:0" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- sidebar -->
+  <aside>
+    <div class="box">
+      <h3>Your Donation Box</h3>
+      <div class="small">Selected items will appear here. You can request a free pickup or drop them at donation points.</div>
+
+      <div class="donation-list" id="donationList" aria-live="polite">
+        <!-- items added here -->
+      </div>
+
+      <div class="donation-actions">
+        <button class="secondary" id="clearBtn">Clear</button>
+        <button class="btn btn-primary" id="scheduleBtn">Request Pickup</button>
+      </div>
+
+      <div class="pickup-form" id="pickupForm" aria-hidden="true" style="display:none">
+        <h4 style="margin:0 0 6px 0">Pickup Request</h4>
+        <label for="name">Your name</label>
+        <input id="name" type="text" placeholder="Full name" />
+
+        <label for="phone">Phone</label>
+        <input id="phone" type="text" placeholder="+353 8..." />
+
+        <label for="address">Pickup address</label>
+        <textarea id="address" rows="2" placeholder="Street, city, postcode"></textarea>
+
+        <label for="date">Pickup date</label>
+        <input id="date" type="date" />
+
+        <label for="notes">Notes (optional)</label>
+        <textarea id="notes" rows="2" placeholder="Any access info or special items"></textarea>
+
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn btn-primary" id="submitPickup">Submit Request</button>
+          <button class="secondary" id="cancelPickup">Cancel</button>
+        </div>
+
+        <div id="pickupSuccess" class="success" style="display:none">Thanks — pickup requested! We'll contact you.</div>
+      </div>
+
+    </div>
+  </aside>
+
+</main>
+
+<footer>
+  <div>© <strong>Project Uplift</strong> — connecting donation with dignity</div>
+  <div style="font-size:13px;color:var(--muted)">Made with ❤️ — Good images help trust. Use smiling volunteers & donation photos.</div>
+</footer>
+
+<script>
+/*
+  Project Uplift — Single-file front-end
+  - Click categories to filter items
+  - Click item "Donate" to add to Donation Box
+  - Donation Box shows items and allows request pickup
+  - Uses the user's supplied images for a warm look
+*/
+
+// sample inventory (images use your links or placeholder)
+const inventory = [
+  { id:1, category:'Clothes', title:'Winter Coat (Excellent)', img:'https://i.postimg.cc/BXztn1Zw/clothes-background.png', desc:'Warm coat, size M' },
+  { id:2, category:'Clothes', title:'Assorted T-Shirts', img:'https://i.postimg.cc/BXztn1Zw/clothes-background.png', desc:'Multiple cotton tees' },
+  { id:3, category:'Furniture', title:'Small Wooden Table', img:'https://i.postimg.cc/N5nLjrGV/bedroom-linings.jpg', desc:'Solid wood, light wear' },
+  { id:4, category:'Toys', title:'Toy Car Bundle', img:'https://i.postimg.cc/8jYszrkZ/toys.jpg', desc:'Good condition' },
+  { id:5, category:'Electronics', title:'Blender (Working)', img:'https://i.postimg.cc/Whyt1JpM/charity-bg.jpg', desc:'Small kitchen blender' },
+  { id:6, category:'Kitchen', title:'Cookware Set', img:'https://i.postimg.cc/Whyt1JpM/charity-bg.jpg', desc:'Pots & pans, usable' },
+  { id:7, category:'Toys', title:'Educational Books', img:'https://i.postimg.cc/8jYszrkZ/toys.jpg', desc:'Kids learning books' }
+];
+
+const itemsGrid = document.getElementById('itemsGrid');
+const donationList = document.getElementById('donationList');
+
+let donationBox = [];
+
+// render all items
+function renderItems(filter){
+  itemsGrid.innerHTML = '';
+  const filtered = filter ? inventory.filter(i => i.category === filter) : inventory;
+  if(filtered.length === 0){
+    itemsGrid.innerHTML = '<div style="color:var(--muted);padding:12px">No items in this category.</div>';
+    return;
+  }
+  filtered.forEach(it=>{
+    const div = document.createElement('div'); div.className='item';
+    div.innerHTML = `
+      <img src="${it.img}" alt="${escapeHtml(it.title)}" />
+      <h4>${escapeHtml(it.title)}</h4>
+      <p class="small">${escapeHtml(it.desc)}</p>
+      <div class="row">
+        <div class="pill small">${escapeHtml(it.category)}</div>
+        <button class="donate-btn" data-id="${it.id}">Donate</button>
+      </div>
+    `;
+    itemsGrid.appendChild(div);
+  });
+}
+
+// render donation box
+function renderDonationBox(){
+  donationList.innerHTML = '';
+  if(donationBox.length === 0){
+    donationList.innerHTML = '<div class="small" style="padding:10px;color:var(--muted)">No items added yet. Click "Donate" on items to add them.</div>';
+    return;
+  }
+  donationBox.forEach((d, idx)=>{
+    const div = document.createElement('div'); div.className='donation-item';
+    div.innerHTML = `
+      <img src="${d.img}" alt="${escapeHtml(d.title)}" />
+      <div class="meta">
+        <div style="font-weight:700">${escapeHtml(d.title)}</div>
+        <div class="small">${escapeHtml(d.category)} • ${escapeHtml(d.desc)}</div>
+      </div>
+      <div>
+        <button class="secondary" data-remove="${idx}" title="Remove">Remove</button>
+      </div>
+    `;
+    donationList.appendChild(div);
+  });
+}
+
+// sanitize for basic safety
+function escapeHtml(text){ return String(text).replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]); }
+
+// initial render
+renderItems();
+renderDonationBox();
+
+// event delegation: donate clicks
+itemsGrid.addEventListener('click', e=>{
+  const btn = e.target.closest('button.donate-btn');
+  if(!btn) return;
+  const id = Number(btn.dataset.id);
+  const item = inventory.find(i=>i.id===id);
+  if(item){
+    donationBox.push(item);
+    renderDonationBox();
+    notify(`Added: ${item.title}`);
+  }
+});
+
+// remove item from box
+donationList.addEventListener('click', e=>{
+  const rem = e.target.closest('[data-remove]');
+  if(!rem) return;
+  const idx = Number(rem.dataset.remove);
+  donationBox.splice(idx,1);
+  renderDonationBox();
+});
+
+// clear button
+document.getElementById('clearBtn').addEventListener('click', ()=>{
+  if(confirm('Clear all items in your Donation Box?')){ donationBox=[]; renderDonationBox(); }
+});
+
+// schedule button (open form)
+const scheduleBtn = document.getElementById('scheduleBtn');
+const pickupForm = document.getElementById('pickupForm');
+const contactBtn = document.getElementById('contactBtn');
+
+function openPickupForm(){
+  if(donationBox.length === 0){
+    if(!confirm('Your Donation Box is empty. Continue to request pickup anyway?')) return;
+  }
+  pickupForm.style.display='block'; pickupForm.setAttribute('aria-hidden','false');
+  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+scheduleBtn.addEventListener('click', openPickupForm);
+contactBtn.addEventListener('click', openPickupForm);
+
+// cancel
+document.getElementById('cancelPickup').addEventListener('click', ()=>{
+  pickupForm.style.display='none'; pickupForm.setAttribute('aria-hidden','true');
+});
+// submit pickup (simulate)
+document.getElementById('submitPickup').addEventListener('click', ()=>{
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const address = document.getElementById('address').value.trim();
+  const date = document.getElementById('date').value;
+  if(!name || !phone || !address || !date){
+    alert('Please fill name, phone, address and date for pickup.');
+    return;
+  }
+  // simulate submission (no server) — in real life send to a backend or email
+  document.getElementById('pickupSuccess').style.display='block';
+  document.getElementById('submitPickup').disabled = true;
+  notify('Pickup requested — we will contact you soon.');
+});
+
+// category clicks
+document.querySelectorAll('.cat').forEach(el=>{
+  el.addEventListener('click', ()=>{
+    const cat = el.dataset.category;
+    renderItems(cat);
+    // visually flash
+    el.animate([{transform:'scale(1)'},{transform:'scale(0.98)'},{transform:'scale(1)'}], {duration:220});
+  });
+});
+
+// nav scroll
+document.querySelectorAll('[data-scroll]').forEach(btn=>{
+  btn.addEventListener('click', e=>{
+    const id = btn.dataset.scroll;
+    const el = document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+// little toast notifier
+function notify(msg){
+  const t = document.createElement('div');
+  t.textContent = msg;
+  Object.assign(t.style,{position:'fixed',right:'20px',bottom:'20px',background:'#111827',color:'white',padding:'10px 14px',borderRadius:'10px',boxShadow:'0 10px 30px rgba(2,6,23,0.3)',zIndex:9999});
+  document.body.appendChild(t);
+  setTimeout(()=> t.style.opacity='0', 2500);
+  setTimeout(()=> t.remove(), 3200);
+}
+
+// keyboard: press 'c' to clear for quick demo (not required)
+window.addEventListener('keydown', e=>{
+  if(e.key.toLowerCase() === 'c' && e.ctrlKey){
+    donationBox=[]; renderDonationBox(); notify('Cleared (Ctrl+C)');
+  }
+});
+
+// accessibility: focus first donate button on load
+setTimeout(()=> {
+  const fb = document.querySelector('.donate-btn');
+  if(fb) fb.setAttribute('aria-label','Donate first item');
+}, 800);
+
+</script>
+</body>
+</html>
